@@ -1,0 +1,13 @@
+{
+  "background_color": "#030303",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "ravido",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "ravito.github",
+  "start_url": "/",
+  "theme_color": "#090909",
+  "id": "Ravido",
+  "description": "Ravido mobile application."
+}
