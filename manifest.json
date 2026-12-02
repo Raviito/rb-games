@@ -1,13 +1,12 @@
 {
-  "background_color": "#030303",
-  "dir": "ltr",
-  "display": "standalone",
-  "name": "ravido",
-  "orientation": "any",
-  "scope": "/",
-  "short_name": "ravito.github",
+  "name": "RB GAMES",
+  "short_name": "RB GAMES",
+  "description": "RB GAMES - Online Multiplayer Gaming App",
   "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#030303",
   "theme_color": "#090909",
-  "id": "Ravido",
-  "description": "Ravido mobile application."
+  "id": "/"
 }
