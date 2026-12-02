@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>RB GAMES | Play • Win • Enjoy</title>
+<style>
+:root{--gold:#f5c451;--gold2:#b77b16;--bg:#090909;--panel:#171717;--muted:#b8b0a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#29200e 0,#090909 42%);color:#fff;font-family:Arial,Helvetica,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 5%;border-bottom:1px solid #6e511b;background:#080808eF;position:sticky;top:0;z-index:3}
+.brand{font-weight:900;font-size:23px;letter-spacing:2px;color:var(--gold)}.brand span{color:#fff}
+button{border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer}
+.gold{background:linear-gradient(135deg,#ffe18a,#c18a22);color:#17100a}.ghost{background:#292929;color:#fff;border:1px solid #67501f}
+main{max-width:1100px;margin:auto;padding:28px 18px 70px}
+.hero{text-align:center;padding:42px 18px 32px;border:1px solid #75551e;border-radius:22px;background:linear-gradient(135deg,#17130b,#090909 65%);box-shadow:0 15px 50px #000}
+.crown{font-size:44px}.hero h1{font-size:clamp(34px,8vw,64px);margin:8px 0;color:var(--gold);text-shadow:0 3px 20px #9b691d}.hero p{color:var(--muted);margin:8px 0 20px}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.section-title{margin:34px 0 14px;color:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.card,.wallet,.notice{background:linear-gradient(145deg,#1d1d1d,#111);border:1px solid #3f3219;border-radius:16px;padding:18px}
+.card .icon{font-size:34px}.card h3{margin:10px 0 6px}.card p,.small{color:var(--muted);font-size:14px;line-height:1.5}
+.card button{margin-top:8px;width:100%}
+.wallet{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.balance{font-size:27px;color:var(--gold);font-weight:800}
+footer{text-align:center;padding:24px;color:#8f887b;border-top:1px solid #332816;font-size:13px}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:5;align-items:center;justify-content:center;padding:16px}
+.modal.show{display:flex}.box{background:#171717;border:1px solid var(--gold2);border-radius:18px;padding:22px;width:min(100%,390px)}
+input{width:100%;padding:13px;margin:7px 0 13px;background:#090909;border:1px solid #57431e;border-radius:9px;color:#fff}
+.box h2{color:var(--gold);margin-top:0}.box button{width:100%;margin-top:8px}
+#userArea{display:none;align-items:center;gap:8px}
+.tag{font-size:11px;color:#15100a;background:var(--gold);padding:4px 7px;border-radius:6px;font-weight:bold}
+@media(max-width:520px){header{padding:13px 4%}.brand{font-size:19px}main{padding:18px 13px 50px}.hero{padding:32px 12px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">👑 RB <span>GAMES</span></div>
+  <div id="guestArea"><button class="gold" onclick="openModal()">Login / Sign up</button></div>
+  <div id="userArea"><span id="welcome"></span><button class="ghost" onclick="logout()">Logout</button></div>
+</header>
+<main>
+  <section class="hero">
+    <div class="crown">👑</div>
+    <h1>RB GAMES</h1>
+    <p>PLAY • WIN • ENJOY</p>
+    <div class="row"><button class="gold" onclick="document.querySelector('#games').scrollIntoView({behavior:'smooth'})">Explore Games</button><button class="ghost" onclick="openModal()">Join Now</button></div>
+  </section>
+
+  <h2 class="section-title">💰 My Coins</h2>
+  <section class="wallet">
+    <div><div class="small">DEMO VIRTUAL COIN BALANCE</div><div class="balance"><span id="balance">1000</span> coins</div></div>
+    <div class="row"><button class="gold" onclick="dailyBonus()">Claim Daily Bonus</button><button class="ghost" onclick="showHistory()">Coin History</button></div>
+  </section>
+
+  <h2 class="section-title" id="games">🎮 Featured Games</h2>
+  <section class="cards">
+    <article class="card"><div class="icon">🎲</div><h3>Lucky Dice</h3><p>Roll the dice and try your luck using demo coins.</p><button class="gold" onclick="playDice()">Play Demo</button></article>
+    <article class="card"><div class="icon">🧠</div><h3>Number Guess</h3><p>Guess a number from 1 to 5. A simple skill game.</p><button class="gold" onclick="playGuess()">Play Demo</button></article>
+    <article class="card"><div class="icon">🪙</div><h3>Coin Flip</h3><p>Choose heads or tails and flip a virtual coin.</p><button class="gold" onclick="playFlip()">Play Demo</button></article>
+  </section>
+
+  <h2 class="section-title">🏆 Rewards & Community</h2>
+  <section class="cards">
+    <article class="card"><div class="icon">🎁</div><h3>Daily Rewards</h3><p>Collect demo coins once per day.</p><button class="ghost" onclick="dailyBonus()">Claim Reward</button></article>
+    <article class="card"><div class="icon">👥</div><h3>Refer & Earn</h3><p>Referral rewards can be added after a secure account system is set up.</p><button class="ghost" onclick="alert('Referral feature is a demo placeholder.')">Coming Soon</button></article>
+    <article class="card"><div class="icon">🥇</div><h3>Leaderboard</h3><p>Leaderboard feature is planned for the next version.</p><button class="ghost" onclick="alert('Leaderboard is coming soon.')">View Soon</button></article>
+  </section>
+
+  <h2 class="section-title">ℹ️ About RB GAMES</h2>
+  <div class="notice small">This is a free front-end demo. Coins have no cash value and cannot be deposited, transferred, or withdrawn. Login is stored only in this browser for demonstration; do not use real passwords or personal/payment information.</div>
+</main>
+<footer>© <span id="year"></span> RB GAMES · Demo version · Play responsibly</footer>
+
+<div class="modal" id="loginModal">
+  <div class="box">
+    <h2>Welcome to RB GAMES</h2>
+    <label class="small" for="username">Choose a display name</label>
+    <input id="username" maxlength="18" placeholder="Your name">
+    <p class="small">Demo sign-in only. No password or personal details required.</p>
+    <button class="gold" onclick="login()">Continue</button>
+    <button class="ghost" onclick="closeModal()">Cancel</button>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let state=JSON.parse(localStorage.getItem('rbGamesDemo')||'null')||{name:'',coins:1000,lastBonus:'',history:[]};
+function save(){localStorage.setItem('rbGamesDemo',JSON.stringify(state));render()}
+function render(){
+ $('balance').textContent=state.coins;
+ $('guestArea').style.display=state.name?'none':'block';
+ $('userArea').style.display=state.name?'flex':'none';
+ $('welcome').textContent=state.name?'Hi, '+state.name:'';
+}
+function openModal(){$('loginModal').classList.add('show')}
+function closeModal(){$('loginModal').classList.remove('show')}
+function login(){let n=$('username').value.trim();if(!n){alert('Please enter a display name.');return}state.name=n;save();closeModal()}
+function logout(){state.name='';save()}
+function addCoins(amount,label){state.coins=Math.max(0,state.coins+amount);state.history.unshift({label,amount,date:new Date().toLocaleString()});save()}
+function dailyBonus(){let today=new Date().toDateString();if(state.lastBonus===today){alert('You have already claimed today’s demo bonus.');return}state.lastBonus=today;addCoins(100,'Daily demo bonus');alert('100 demo coins added!')}
+function playDice(){let win=Math.random()>.5;if(win){addCoins(20,'Lucky Dice win');alert('You rolled a lucky number! +20 demo coins.')}else{addCoins(-10,'Lucky Dice play');alert('Not this time. -10 demo coins.')}}
+function playGuess(){let answer=Math.floor(Math.random()*5)+1;let guess=prompt('Guess a number from 1 to 5');if(guess===null)return;if(Number(guess)===answer){addCoins(25,'Number Guess win');alert('Correct! +25 demo coins.')}else{addCoins(-5,'Number Guess play');alert('The number was '+answer+'. -5 demo coins.')}}
+function playFlip(){let choice=prompt('Type heads or tails');if(!choice)return;let result=Math.random()<.5?'heads':'tails';if(choice.toLowerCase()===result){addCoins(15,'Coin Flip win');alert('It was '+result+'! +15 demo coins.')}else{addCoins(-5,'Coin Flip play');alert('It was '+result+'. -5 demo coins.')}}
+function showHistory(){if(!state.history.length){alert('No coin activity yet.');return}alert(state.history.slice(0,8).map(x=>`${x.label}: ${x.amount>0?'+':''}${x.amount} coins\n${x.date}`).join('\n\n'))}
+$('year').textContent=new Date().getFullYear();render();
+</script>
+</body>
+</html>
